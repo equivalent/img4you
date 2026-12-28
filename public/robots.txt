@@ -1,0 +1,14 @@
+# Robots.txt for Img4.you
+# https://www.robotstxt.org/robotstxt.html
+
+User-agent: *
+Allow: /
+Allow: /i/
+
+# Disallow admin and system paths
+Disallow: /admin
+Disallow: /jobs
+Disallow: /rails/
+
+# Crawl delay to be nice to the server
+Crawl-delay: 1

@@ -1,0 +1,37 @@
+service: img4you
+image: img4you
+
+servers:
+  web:
+    hosts:
+      - your-server.example.com
+    # Resource caps so one container cannot use up the host.
+    options:
+      memory: 768m
+      cpus: 1
+      pids-limit: 256
+
+proxy:
+  ssl: true
+  hosts:
+    - img4.you
+    - www.img4.you
+
+registry:
+  server: localhost:5555
+
+env:
+  clear:
+    DB_PATH: /data/db/production.sqlite3
+    STORAGE_DIR: /data/storage
+    SWEEP_INTERVAL_SECONDS: 60
+
+aliases:
+  shell: app exec --interactive --reuse "bash"
+  logs: app logs -f
+
+volumes:
+  - "img4you_data:/data"
+
+builder:
+  arch: amd64

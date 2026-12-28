@@ -1,0 +1,74 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+      (function() {
+        try {
+          var stored = localStorage.getItem("theme");
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (stored === "dark" || (!stored && prefersDark)) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="utf-8">
+    <title>{{.Title}}</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="application-name" content="Img4.you">
+
+    <meta name="description" content="{{.MetaDescription}}">
+    <meta name="keywords" content="ai image upload, llm image hosting, agent-friendly image api, mcp image tools, temporary image links, expiring image urls, automation image sharing, no login image upload">
+    <meta name="author" content="Img4.you">
+    <meta name="theme-color" content="#9333ea">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="{{.CanonicalURL}}">
+
+    <meta property="og:site_name" content="Img4.you">
+    <meta property="og:title" content="{{.OGTitle}}">
+    <meta property="og:description" content="{{.MetaDescription}}">
+    <meta property="og:type" content="{{.OGType}}">
+    <meta property="og:url" content="{{.CanonicalURL}}">
+    <meta property="og:image" content="{{.BaseURL}}/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{.OGImageAlt}}">
+    <meta property="og:locale" content="en_US">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{.OGTitle}}">
+    <meta name="twitter:description" content="{{.MetaDescription}}">
+    <meta name="twitter:image" content="{{.BaseURL}}/og-image.png">
+    <meta name="twitter:image:alt" content="{{.OGImageAlt}}">
+
+    {{if .JSONLD}}<script type="application/ld+json">{{.JSONLD}}</script>{{end}}
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/icon-16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="/css/app.css?v={{.AssetVersion}}">
+
+    <script type="importmap">
+    {
+      "imports": {
+        "@hotwired/stimulus": "/js/vendor/stimulus.min.js",
+        "application": "/js/application.js",
+        "controllers/upload_controller": "/js/controllers/upload_controller.js",
+        "controllers/theme_controller": "/js/controllers/theme_controller.js",
+        "controllers/clipboard_controller": "/js/controllers/clipboard_controller.js"
+      }
+    }
+    </script>
+    <script type="module">import "application"</script>
+  </head>
+
+  <body>
+    <main class="container">
+      {{template "content" .}}
+    </main>
+  </body>
+</html>
+{{end}}

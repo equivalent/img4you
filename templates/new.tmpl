@@ -1,0 +1,91 @@
+{{define "content"}}{{template "header" .}}
+
+<div class="card">
+  <form action="/images" method="post" enctype="multipart/form-data" class="form-stack" data-controller="upload">
+
+    {{if .Error}}
+    <div class="error-box">
+      <ul>
+        <li>{{.Error}}</li>
+      </ul>
+    </div>
+    {{end}}
+
+    <div>
+      <label class="field-label">Choose an image</label>
+      <div class="dropzone"
+           data-upload-target="dropzone"
+           data-action="click->upload#openFilePicker dragover->upload#dragover dragleave->upload#dragleave drop->upload#drop">
+        <div class="dropzone-inner">
+          <svg class="dropzone-icon" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="dropzone-text">
+            <label class="file-label">
+              <span>Upload a file</span>
+              <input type="file" name="image[file]" accept="image/jpeg,image/png,image/webp"
+                     class="sr-only" data-upload-target="input" data-action="change->upload#preview">
+            </label>
+            <p>drag and drop, or paste</p>
+          </div>
+          <p class="dropzone-hint">PNG, JPG, WebP up to 10MB</p>
+        </div>
+      </div>
+      <div data-upload-target="preview" class="preview hidden">
+        <img data-upload-target="image" alt="Preview" />
+      </div>
+    </div>
+
+    <div>
+      <label class="field-label">Keep for</label>
+      <div class="duration-grid">
+        <label class="duration-option">
+          <input type="radio" name="image[duration]" value="5" class="sr-only" checked>
+          <span>5 min</span>
+        </label>
+        <label class="duration-option">
+          <input type="radio" name="image[duration]" value="15" class="sr-only">
+          <span>15 min</span>
+        </label>
+        <label class="duration-option">
+          <input type="radio" name="image[duration]" value="60" class="sr-only">
+          <span>1 hour</span>
+        </label>
+        <label class="duration-option">
+          <input type="radio" name="image[duration]" value="300" class="sr-only">
+          <span>5 hours</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="warning-box">
+      <p>
+        <svg fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+        </svg>
+        Files are not encrypted. Anyone with the link can view the file until link expires and file is then auto-deleted.
+      </p>
+    </div>
+
+    <div>
+      <input type="submit" value="Upload Image" class="btn-primary">
+    </div>
+  </form>
+</div>
+
+<a href="/docs" class="api-callout">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>
+  </svg>
+  <span>Building an AI agent or automation? img4you has a JSON <strong>API</strong> — read the API docs.</span>
+</a>
+
+<div class="footer-note">
+  <p>Images are automatically deleted after expiration.</p>
+  <p>No account required. No tracking. Just images.</p>
+</div>
+
+<p class="disclaimer">
+  This service is provided "as is" without warranty of any kind, express or implied. The operator assumes no liability for data loss, service interruptions, or any damages arising from use of this service. Use at your own risk. Do not upload sensitive, confidential, or illegal content.
+</p>
+{{end}}

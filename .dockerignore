@@ -1,0 +1,23 @@
+# See https://docs.docker.com/engine/reference/builder/#dockerignore-file
+
+# Ignore git directory.
+/.git/
+/.gitignore
+
+# Ignore all environment files.
+/.env*
+
+# Ignore Kamal config (not needed inside the image).
+/.kamal/
+/config/
+
+# Ignore locally built binary and runtime data.
+/img4you
+/db/
+/storage/
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Dev helper scripts.
+/bin/

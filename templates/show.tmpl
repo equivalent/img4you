@@ -1,0 +1,121 @@
+{{define "content"}}{{template "header" .}}
+
+<div class="share-card">
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="{{.RawURL}}" class="toolbar-btn" title="Open original image" target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M1 5.25A2.25 2.25 0 0 1 3.25 3h13.5A2.25 2.25 0 0 1 19 5.25v9.5A2.25 2.25 0 0 1 16.75 17H3.25A2.25 2.25 0 0 1 1 14.75v-9.5Zm1.5 5.81v3.69c0 .414.336.75.75.75h13.5a.75.75 0 0 0 .75-.75v-2.69l-2.22-2.219a.75.75 0 0 0-1.06 0l-1.91 1.909.47.47a.75.75 0 1 1-1.06 1.06L6.53 8.091a.75.75 0 0 0-1.06 0l-3.97 3.97Zm12-3.31a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z" clip-rule="evenodd" />
+        </svg>
+        <span class="sr-only">Open original image</span>
+      </a>
+
+      <button
+        type="button"
+        id="copy-link-btn"
+        title="Copy link"
+        onclick="navigator.clipboard.writeText(window.location.href); document.getElementById('copy-link-default-icon').classList.add('hidden'); document.getElementById('copy-link-success-icon').classList.remove('hidden'); setTimeout(() => { document.getElementById('copy-link-default-icon').classList.remove('hidden'); document.getElementById('copy-link-success-icon').classList.add('hidden'); }, 2000)"
+        class="toolbar-btn">
+        <svg id="copy-link-default-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M12.232 4.232a2.5 2.5 0 0 1 3.536 3.536l-1.225 1.224a.75.75 0 0 0 1.061 1.06l1.224-1.224a4 4 0 0 0-5.656-5.656l-3 3a4 4 0 0 0 .225 5.865.75.75 0 0 0 .977-1.138 2.5 2.5 0 0 1-.142-3.667l3-3Z" />
+          <path d="M11.603 7.963a.75.75 0 0 0-.977 1.138 2.5 2.5 0 0 1 .142 3.667l-3 3a2.5 2.5 0 0 1-3.536-3.536l1.225-1.224a.75.75 0 0 0-1.061-1.06l-1.224 1.224a4 4 0 1 0 5.656 5.656l3-3a4 4 0 0 0-.225-5.865Z" />
+        </svg>
+        <svg id="copy-link-success-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="hidden icon-success" aria-hidden="true">
+          <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+        </svg>
+        <span class="sr-only">Copy link</span>
+      </button>
+
+      <button
+        type="button"
+        id="id-btn"
+        onclick="navigator.clipboard.writeText('{{.PublicID}}'); document.getElementById('id-btn').querySelector('span').textContent = 'Copied!'; setTimeout(() => document.getElementById('id-btn').querySelector('span').textContent = 'ID', 2000)"
+        class="toolbar-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M4.5 2A2.5 2.5 0 0 0 2 4.5v3.879a2.5 2.5 0 0 0 .732 1.767l7.5 7.5a2.5 2.5 0 0 0 3.536 0l3.878-3.878a2.5 2.5 0 0 0 0-3.536l-7.5-7.5A2.5 2.5 0 0 0 8.38 2H4.5ZM5 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clip-rule="evenodd" />
+        </svg>
+        <span>ID</span>
+      </button>
+
+      <button
+        type="button"
+        id="ai-prompt-btn"
+        title="AI Prompt"
+        data-ai-prompt="please download image from url {{.RawURL}} to temporary storage and analyze the content"
+        onclick="navigator.clipboard.writeText(this.dataset.aiPrompt); var l = document.getElementById('ai-prompt-label'); l.textContent = 'Copied!'; l.classList.remove('hidden'); setTimeout(() => { l.textContent = 'AI Prompt'; l.classList.add('hidden'); }, 2000)"
+        class="toolbar-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M15.98 1.804a1 1 0 0 0-1.96 0l-.24 1.192a1 1 0 0 1-.784.785l-1.192.238a1 1 0 0 0 0 1.962l1.192.238a1 1 0 0 1 .785.785l.238 1.192a1 1 0 0 0 1.962 0l.238-1.192a1 1 0 0 1 .785-.785l1.192-.238a1 1 0 0 0 0-1.962l-1.192-.238a1 1 0 0 1-.785-.785l-.238-1.192ZM6.949 5.684a1 1 0 0 0-1.898 0l-.683 2.051a1 1 0 0 1-.633.633l-2.051.683a1 1 0 0 0 0 1.898l2.051.684a1 1 0 0 1 .633.632l.683 2.051a1 1 0 0 0 1.898 0l.683-2.051a1 1 0 0 1 .633-.633l2.051-.683a1 1 0 0 0 0-1.898l-2.051-.683a1 1 0 0 1-.633-.633L6.95 5.684ZM13.949 13.684a1 1 0 0 0-1.898 0l-.184.551a1 1 0 0 1-.632.633l-.551.183a1 1 0 0 0 0 1.898l.551.183a1 1 0 0 1 .633.633l.183.551a1 1 0 0 0 1.898 0l.184-.551a1 1 0 0 1 .632-.633l.551-.183a1 1 0 0 0 0-1.898l-.551-.184a1 1 0 0 1-.633-.632l-.183-.551Z" />
+        </svg>
+        <span id="ai-prompt-label" class="sm-inline">AI Prompt</span>
+        <kbd id="ai-prompt-shortcut-hint" class="kbd kbd-accent" data-mac="⌘K" data-other="Ctrl+K">Ctrl+K</kbd>
+      </button>
+    </div>
+
+    <div class="toolbar-right">
+      <a href="/" id="upload-new-link" title="Upload another image" class="btn-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M1 8a2 2 0 0 1 2-2h.93a2 2 0 0 0 1.664-.89l.812-1.22A2 2 0 0 1 8.07 3h3.86a2 2 0 0 1 1.664.89l.812 1.22A2 2 0 0 0 16.07 6H17a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8Zm13.5 3a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM10 14a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" clip-rule="evenodd"/>
+        </svg>
+        New
+        <kbd id="upload-shortcut-hint" class="kbd" data-mac="⌘U" data-other="Ctrl+U">Ctrl+U</kbd>
+      </a>
+    </div>
+  </div>
+
+  <div class="share-image-wrap">
+    <img src="{{.DisplayURL}}" alt="Shared image">
+  </div>
+
+  <div class="share-footer">
+    <p class="expires-line">
+      Expires in <strong>{{.ExpiresInWords}}</strong> ·
+      <form class="inline-form" action="/i/{{.PublicID}}/delete" method="post"
+            onsubmit="return confirm('Are you sure you want to delete this image now? This action cannot be undone.')">
+        <button type="submit" class="link-danger">Delete now</button>
+      </form>
+    </p>
+
+    <a href="/" class="btn-mobile-new">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M1 8a2 2 0 0 1 2-2h.93a2 2 0 0 0 1.664-.89l.812-1.22A2 2 0 0 1 8.07 3h3.86a2 2 0 0 1 1.664.89l.812 1.22A2 2 0 0 0 16.07 6H17a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8Zm13.5 3a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM10 14a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" clip-rule="evenodd"/>
+      </svg>
+      Upload New Image
+    </a>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform);
+    ["upload-shortcut-hint", "ai-prompt-shortcut-hint"].forEach(function(id) {
+      const hint = document.getElementById(id);
+      if (hint) {
+        hint.textContent = isMac ? hint.dataset.mac : hint.dataset.other;
+      }
+    });
+    document.addEventListener("keydown", function(e) {
+      const modifier = isMac ? e.metaKey : e.ctrlKey;
+      if (!modifier || e.shiftKey || e.altKey) return;
+
+      const target = e.target;
+      const tag = target && target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || (target && target.isContentEditable)) {
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+      if (key === "u") {
+        e.preventDefault();
+        window.location.href = "/";
+      } else if (key === "k") {
+        const btn = document.getElementById("ai-prompt-btn");
+        if (btn) {
+          e.preventDefault();
+          btn.click();
+        }
+      }
+    });
+  })();
+</script>
+{{end}}

@@ -1,0 +1,124 @@
+{{define "content"}}{{template "header" .}}
+
+<div class="docs">
+
+  <header class="docs-hero">
+    <p class="docs-eyebrow">HTTP API</p>
+    <h1 class="docs-title">Image links,<br>built for agents.</h1>
+    <p class="docs-lead">Upload an image, get a short-lived direct URL. No account, no API&nbsp;key, no SDK — just HTTP. Paste this page to your agent and it has everything it needs.</p>
+    <div class="docs-chips">
+      <span class="docs-chip">No auth</span>
+      <span class="docs-chip">JSON or HTML</span>
+      <span class="docs-chip">Auto-expiring</span>
+      <span class="docs-chip">JPEG · PNG · WebP · ≤10MB</span>
+    </div>
+    <div class="docs-baseurl">
+      <span class="docs-baseurl-tag">BASE&nbsp;URL</span>
+      <code>{{.BaseURL}}</code>
+    </div>
+  </header>
+
+  <section class="docs-section">
+    <div class="docs-head"><span class="docs-num">01</span><h2>Getting JSON</h2></div>
+    <p>Every response is HTML for browsers or JSON for agents. Ask for JSON in <strong>either</strong> way:</p>
+    <div class="docs-duo">
+      <div class="docs-tile">
+        <span class="docs-tile-k">Send a header</span>
+        <code>Accept: application/json</code>
+      </div>
+      <div class="docs-tile">
+        <span class="docs-tile-k">…or add a suffix</span>
+        <code>/i/&lt;id&gt;.json</code>
+      </div>
+    </div>
+  </section>
+
+  <section class="docs-section">
+    <div class="docs-head"><span class="docs-num">02</span><h2>Endpoints</h2></div>
+    <ul class="endpoint-list">
+      <li><span class="method method-post">POST</span><code class="endpoint-path">/images</code><span class="endpoint-desc">Upload an image, get a link + expiry</span></li>
+      <li><span class="method method-get">GET</span><code class="endpoint-path">/i/&lt;id&gt;.json</code><span class="endpoint-desc">Fetch metadata (direct URL + expiry)</span></li>
+      <li><span class="method method-get">GET</span><code class="endpoint-path">/i/&lt;id&gt;/raw</code><span class="endpoint-desc">The image bytes, served inline</span></li>
+      <li><span class="method method-get">GET</span><code class="endpoint-path">/i/&lt;id&gt;</code><span class="endpoint-desc">Human-facing share page (HTML)</span></li>
+    </ul>
+  </section>
+
+  <section class="docs-section">
+    <div class="docs-head"><span class="docs-num">03</span><h2>Upload an image</h2></div>
+    <p><span class="method method-post">POST</span> <code>/images</code> — multipart <code>form-data</code>.</p>
+    <div class="table-wrap">
+      <table class="docs-table">
+        <thead><tr><th>Field</th><th>Type</th><th>Req.</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>file</code></td><td>file</td><td><span class="req-yes">yes</span></td><td>The image (JPEG, PNG, or WebP), up to 10&nbsp;MB. The browser form field <code>image[file]</code> also works.</td></tr>
+          <tr><td><code>expiration</code></td><td>string</td><td><span class="req-no">no</span></td><td>How long to keep the image: <code>5m</code>, <code>15m</code>, <code>1h</code> or <code>5h</code>. Default <code>5m</code>. Any other value returns <code>422</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="code">
+      <figcaption class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-lang">curl</span></figcaption>
+      <pre><code>curl -X POST "{{.BaseURL}}/images" \
+  -H "Accept: application/json" \
+  -F "file=@/path/to/image.png" \
+  -F "expiration=15m"</code></pre>
+    </figure>
+
+    <figure class="code">
+      <figcaption class="code-head"><span class="status-badge status-ok">201 Created</span><span class="code-lang">json</span></figcaption>
+      <pre><code>{
+  "public_id": "9cc4d3f4-1fb2-4dc8-9e3b-bf3579d1be30",
+  "show_url":  "{{.BaseURL}}/i/9cc4d3f4-1fb2-4dc8-9e3b-bf3579d1be30",
+  "download":  "{{.BaseURL}}/i/9cc4d3f4-1fb2-4dc8-9e3b-bf3579d1be30/raw",
+  "expires_at": "2026-04-02T17:00:00Z"
+}</code></pre>
+    </figure>
+    <p class="docs-note"><code>download</code> is the direct image URL. <code>show_url</code> is the shareable HTML page. <code>expires_at</code> is UTC (ISO&nbsp;8601).</p>
+  </section>
+
+  <section class="docs-section">
+    <div class="docs-head"><span class="docs-num">04</span><h2>Fetch metadata</h2></div>
+    <p><span class="method method-get">GET</span> <code>/i/&lt;id&gt;.json</code> — or send <code>Accept: application/json</code>.</p>
+    <figure class="code">
+      <figcaption class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-lang">curl</span></figcaption>
+      <pre><code>curl -s "{{.BaseURL}}/i/9cc4d3f4-1fb2-4dc8-9e3b-bf3579d1be30.json"</code></pre>
+    </figure>
+    <figure class="code">
+      <figcaption class="code-head"><span class="status-badge status-ok">200 OK</span><span class="code-lang">json</span></figcaption>
+      <pre><code>{
+  "public_id": "9cc4d3f4-1fb2-4dc8-9e3b-bf3579d1be30",
+  "download":  "{{.BaseURL}}/i/9cc4d3f4-1fb2-4dc8-9e3b-bf3579d1be30/raw",
+  "expires_at": "2026-04-02T17:00:00Z"
+}</code></pre>
+    </figure>
+  </section>
+
+  <section class="docs-section">
+    <div class="docs-head"><span class="docs-num">05</span><h2>Errors</h2></div>
+    <p>JSON requests get a JSON error body with a matching status code.</p>
+    <ul class="error-list">
+      <li><span class="status-badge status-warn">422</span><span class="error-when">Invalid, missing, or oversized file</span><code>{"errors": ["…"]}</code></li>
+      <li><span class="status-badge status-warn">429</span><span class="error-when">More than 30 uploads from your IP in the last hour; wait for <code>Retry-After</code> seconds</span><code>{"errors": ["…"]}</code></li>
+      <li><span class="status-badge status-err">503</span><span class="error-when">Uploads paused because the server is low on space</span><code>{"errors": ["…"]}</code></li>
+      <li><span class="status-badge status-err">404</span><span class="error-when">Unknown id</span><code>{"error": "Image not found"}</code></li>
+      <li><span class="status-badge status-err">410</span><span class="error-when">Link has expired</span><code>{"error": "Image has expired"}</code></li>
+    </ul>
+  </section>
+
+  <section class="docs-section">
+    <div class="docs-head"><span class="docs-num">06</span><h2>Agent workflow</h2></div>
+    <ol class="steps">
+      <li><span class="step-n">1</span><div><strong>Upload.</strong> <code>POST /images</code> with <code>Accept: application/json</code> and your image file.</div></li>
+      <li><span class="step-n">2</span><div><strong>Read <code>download</code>.</strong> That's the direct image URL — share it or fetch it.</div></li>
+      <li><span class="step-n">3</span><div><strong>Re-check anytime.</strong> Metadata lives at <code>/i/&lt;id&gt;.json</code>.</div></li>
+      <li><span class="step-n">4</span><div><strong>Respect <code>expires_at</code>.</strong> After it passes, the image is deleted and returns <code>410</code>.</div></li>
+    </ol>
+    <p class="docs-note">Tip: pass the URL plainly (e.g. <code>{{.BaseURL}}/images</code>), not wrapped in angle brackets.</p>
+  </section>
+
+  <footer class="docs-foot">
+    <p>Images are automatically deleted after expiration. No account required.</p>
+  </footer>
+
+</div>
+{{end}}

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Builds the img4you binary if missing or stale, then runs it.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export PATH="$PATH:/usr/local/go/bin"
+
+BIN=./img4you
+if [ ! -x "$BIN" ] || [ -n "$(find . -type f \( -name '*.go' -o -name '*.tmpl' -o -name 'go.mod' -o -name 'go.sum' -o -path './public/*' \) -newer "$BIN" -print -quit)" ]; then
+  echo "Building img4you..."
+  CGO_ENABLED=0 go build -o "$BIN" .
+fi
+
+exec "$BIN"
