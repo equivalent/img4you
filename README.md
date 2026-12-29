@@ -47,6 +47,37 @@ Listens on port **3001** by default. Health check: `curl localhost:3001/up`.
 | `UPLOADS_PER_HOUR_PER_IP`| `30`                    | Upload attempts per client IP per hour (429 above it; `0` = no limit) |
 | `MIN_FREE_DISK_MB`       | `5120`                  | Refuse uploads (503) when free disk minus 21 MB per upload in progress drops below this (`0` = off) |
 
+## Deploy with Kamal
+
+The repo includes a [Kamal 2](https://kamal-deploy.org) setup in
+`config/deploy.yml`. It runs one container behind kamal-proxy, with
+Let's Encrypt SSL and a Docker volume for the database and images.
+
+1. Get a server with Docker and SSH access as root (or a user in the
+   `docker` group). Point your domain's DNS at it.
+2. Edit `config/deploy.yml`:
+   - `servers.web.hosts`: your server, for example `203.0.113.10`.
+   - `proxy.hosts`: your domain(s).
+   - `registry`: the default `localhost:5555` is Kamal's local registry.
+     Kamal pushes the image over SSH, so you need no Docker Hub account.
+     To use a real registry, set `server` and `username`, and put
+     `KAMAL_REGISTRY_PASSWORD` in `.kamal/secrets`.
+3. Install Kamal (`gem install kamal`), then run once:
+
+   ```bash
+   kamal setup
+   ```
+
+4. Deploy every later change with:
+
+   ```bash
+   kamal deploy
+   ```
+
+Data lives in the `img4you_data` volume (`/data/db` and `/data/storage`),
+so it survives deploys. `kamal logs` follows the app's output and
+`kamal shell` opens a shell in the container.
+
 ## How it works
 
 - **Stack**: Go stdlib `net/http` (1.22+ pattern routing) + `html/template`,
