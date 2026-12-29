@@ -1,12 +1,28 @@
-# img4you (Go)
+# img4you
 
-Anonymous expiring image sharing — a Go reimplementation of the Rails app
-[img4.you](https://img4.you/). Single process, server-side rendered HTML,
-no build step, minimal memory footprint.
+Anonymous expiring image sharing, the code behind [img4.you](https://img4.you/).
+Single Go process, server-side rendered HTML, SQLite, no build step, minimal
+memory footprint.
 
 Upload a JPEG/PNG/WebP, pick how long to keep it (5 min, 15 min, 1 hour or 5 hours), get a
 public link `/i/<uuid>`. A background sweeper deletes the record and files
 once the link expires.
+
+## Screenshots
+
+| Upload | Share page | API docs |
+|--------|------------|----------|
+| ![Upload page](docs/screenshots/upload.png) | ![Share page](docs/screenshots/share.png) | ![API docs](docs/screenshots/api-docs.png) |
+
+## History
+
+img4.you ran for free for about a year. I built it to paste images into TUI
+sessions during agentic development: upload a screenshot, paste the link into
+the coding agent's terminal, and the agent could read the image.
+
+Tools such as Herdr, Rex, Orca, bb, T3 Code and Ghostty
+now handle images in agent sessions on their own, so the service is no longer
+needed. I decided to shut it down on 31 December 2026 and open source the code.
 
 ## Run
 
